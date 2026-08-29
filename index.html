@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        CEID — Cross Exchange Intelligence Dashboard
+    </title>
+
+    <script>document.documentElement.className += " js";</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="header-inner">
+
+        <div>
+
+            <h1>CEID</h1>
+
+            <p>
+                Cross Exchange Intelligence Dashboard
+            </p>
+
+        </div>
+
+        <div class="status-block">
+
+            <span
+                id="connection-status"
+                class="status"
+            >
+                Connecting...
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+
+    <!-- =====================================================
+         LIVE EXCHANGE PRICES
+         ===================================================== -->
+
+    <section class="dashboard reveal">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <p class="eyebrow">Live Feed</p>
+
+                <h2>
+                    Current Market Prices
+                </h2>
+
+                <p class="instrument-note">
+
+                    MEXC, Coinbase, Kraken and Bybit:
+                    perpetual futures.
+                    Bitpanda: spot.
+
+                </p>
+
+            </div>
+
+
+            <div class="update-information">
+
+                <span>
+                    Last updated
+                </span>
+
+                <strong id="last-updated">
+                    Waiting for data...
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table id="price-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Asset
+                        </th>
+
+                        <th>
+                            MEXC
+                            <small>
+                                Perpetual / USDT
+                            </small>
+                        </th>
+
+                        <th>
+                            Coinbase
+                            <small>
+                                Perpetual / USDC
+                            </small>
+                        </th>
+
+                        <th>
+                            Kraken
+                            <small>
+                                Perpetual / USD
+                            </small>
+                        </th>
+
+                        <th>
+                            Bitpanda
+                            <small>
+                                Spot / EUR
+                            </small>
+                        </th>
+
+                        <th>
+                            Bybit
+                            <small>
+                                Perpetual / USDT
+                            </small>
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <tr>
+
+                        <td>
+                            BTC
+                        </td>
+
+                        <td id="mexc-BTC">
+                            —
+                        </td>
+
+                        <td id="coinbase-BTC">
+                            —
+                        </td>
+
+                        <td id="kraken-BTC">
+                            —
+                        </td>
+
+                        <td id="bitpanda-BTC">
+                            —
+                        </td>
+
+                        <td id="bybit-BTC">
+                            —
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            ETH
+                        </td>
+
+                        <td id="mexc-ETH">
+                            —
+                        </td>
+
+                        <td id="coinbase-ETH">
+                            —
+                        </td>
+
+                        <td id="kraken-ETH">
+                            —
+                        </td>
+
+                        <td id="bitpanda-ETH">
+                            —
+                        </td>
+
+                        <td id="bybit-ETH">
+                            —
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            SOL
+                        </td>
+
+                        <td id="mexc-SOL">
+                            —
+                        </td>
+
+                        <td id="coinbase-SOL">
+                            —
+                        </td>
+
+                        <td id="kraken-SOL">
+                            —
+                        </td>
+
+                        <td id="bitpanda-SOL">
+                            —
+                        </td>
+
+                        <td id="bybit-SOL">
+                            —
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            BNB
+                        </td>
+
+                        <td id="mexc-BNB">
+                            —
+                        </td>
+
+                        <td id="coinbase-BNB">
+                            —
+                        </td>
+
+                        <td id="kraken-BNB">
+                            —
+                        </td>
+
+                        <td id="bitpanda-BNB">
+                            —
+                        </td>
+
+                        <td id="bybit-BNB">
+                            —
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            XRP
+                        </td>
+
+                        <td id="mexc-XRP">
+                            —
+                        </td>
+
+                        <td id="coinbase-XRP">
+                            —
+                        </td>
+
+                        <td id="kraken-XRP">
+                            —
+                        </td>
+
+                        <td id="bitpanda-XRP">
+                            —
+                        </td>
+
+                        <td id="bybit-XRP">
+                            —
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="table-footnote">
+
+            Prices are displayed in each exchange's native
+            quote currency. No cross-exchange conversion,
+            spread calculation, median calculation or
+            trading recommendation is performed.
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         COINMARKETCAP REFERENCE DATA
+         ===================================================== -->
+
+    <section class="cmc-section reveal">
+
+        <div class="cmc-header">
+
+            <div>
+
+                <p class="eyebrow">Reference</p>
+
+                <h2>
+                    CoinMarketCap Reference Prices
+                </h2>
+
+                <p>
+                    Keyless CoinMarketCap market-data reference.
+                </p>
+
+            </div>
+
+
+            <span id="cmc-last-updated">
+                Waiting for data...
+            </span>
+
+        </div>
+
+
+        <div class="cmc-grid">
+
+
+            <div class="cmc-card">
+
+                <span class="cmc-symbol">
+                    BTC
+                </span>
+
+                <strong id="cmc-BTC">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="cmc-card">
+
+                <span class="cmc-symbol">
+                    ETH
+                </span>
+
+                <strong id="cmc-ETH">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="cmc-card">
+
+                <span class="cmc-symbol">
+                    SOL
+                </span>
+
+                <strong id="cmc-SOL">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="cmc-card">
+
+                <span class="cmc-symbol">
+                    BNB
+                </span>
+
+                <strong id="cmc-BNB">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="cmc-card">
+
+                <span class="cmc-symbol">
+                    XRP
+                </span>
+
+                <strong id="cmc-XRP">
+                    —
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <p class="cmc-source">
+
+            Data source:
+            <a
+                href="https://coinmarketcap.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                CoinMarketCap
+            </a>
+
+        </p>
+
+    </section>    
+
+
+    <!-- =====================================================
+         TRADINGVIEW WIDGETS
+         ===================================================== -->
+
+    <section class="widgets-section">
+
+
+        <!-- ECONOMIC CALENDAR -->
+
+        <div class="widget-card reveal">
+
+            <h2>
+                Economic Calendar
+            </h2>
+
+
+            <div
+                class="tradingview-widget-container economic-calendar-widget"
+            >
+
+                <div
+                    class="tradingview-widget-container__widget"
+                ></div>
+
+
+                <div class="tradingview-widget-copyright">
+
+                    <a
+                        href="https://www.tradingview.com/economic-calendar/"
+                        rel="noopener nofollow"
+                        target="_blank"
+                    >
+                        <span class="blue-text">
+                            Economic Calendar
+                        </span>
+                    </a>
+
+                    <span class="trademark">
+                        by TradingView
+                    </span>
+
+                </div>
+
+
+                <script
+                    type="text/javascript"
+                    src="https://s3.tradingview.com/external-embedding/embed-widget-events.js"
+                    async
+                >
+                {
+                    "colorTheme": "light",
+                    "isTransparent": false,
+                    "locale": "en",
+                    "countryFilter": "us,eu",
+                    "importanceFilter": "0,1",
+                    "width": "100%",
+                    "height": 550
+                }
+                </script>
+
+            </div>
+
+        </div>
+
+
+        <!-- HEATMAP -->
+
+        <div class="widget-card heatmap-card reveal">
+
+            <h2>
+                Crypto Heatmap
+            </h2>
+
+            <div class="tradingview-widget-container crypto-heatmap-widget">
+                <div class="tradingview-widget-container__widget"></div>
+                <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/heatmap/crypto/" rel="noopener nofollow" target="_blank"><span class="blue-text">Crypto Heatmap</span></a><span class="trademark"> by TradingView</span></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js" async>
+                {
+                "dataSource": "CryptoWithoutStable",
+                "blockSize": "market_cap_calc",
+                "blockColor": "24h_close_change|5",
+                "locale": "en",
+                "symbolUrl": "",
+                "colorTheme": "light",
+                "hasTopBar": false,
+                "isDataSetEnabled": false,
+                "isZoomEnabled": true,
+                "hasSymbolTooltip": true,
+                "isMonoSize": false,
+                "width": "100%",
+                "height": 520
+                }
+                </script>
+            </div>
+
+        </div>
+
+
+    </section>
+</main>
+
+
+
+<footer>
+
+    <p>
+
+        CEID provides market information only.
+        Nothing displayed should be considered financial advice.
+
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+<script src="flair.js" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1392 @@
+/* =====================================================
+   CEID — token system
+   Direction: light editorial (paper/Medium-calm) crossed
+   with a dense trading-terminal data layer.
+   ===================================================== */
+
+:root {
+
+    /* -- color -- */
+    --paper: #F6F3EA;
+    --paper-raised: #FCFAF3;
+    --ink: #1C1B17;
+    --ink-soft: #5C594E;
+    --ink-faint: #8A8677;
+    --rule: #E2DAC7;
+    --rule-strong: #C9BE9F;
+
+    --green: #1F6E43;
+    --green-deep: #143F27;
+    --green-tint: #E5EFE4;
+
+    --amber: #A9701A;
+    --amber-tint: #F1E4C4;
+
+    --rust: #9C3B2E;
+    --rust-tint: #F3E0DB;
+
+    /* -- type -- */
+    --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --font-body: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+    --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+    /* -- shape -- */
+    --radius-sm: 2px;
+    --radius-md: 4px;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family: var(--font-body);
+
+    background: var(--paper);
+
+    color: var(--ink);
+
+    font-size: 14px;
+
+    line-height: 1.45;
+
+}
+
+
+a {
+    color: var(--green);
+}
+
+
+/* Shared editorial label used above section headings */
+
+.eyebrow {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0 0 6px;
+
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    color: var(--amber);
+
+}
+
+
+.eyebrow::before {
+
+    content: "";
+
+    width: 14px;
+
+    height: 1px;
+
+    background: var(--amber);
+
+    display: inline-block;
+
+}
+
+
+/* =====================================================
+   HEADER / MASTHEAD
+   ===================================================== */
+
+header {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--paper-raised);
+
+    color: var(--ink);
+
+    padding: 22px 24px 20px;
+
+    border-bottom: 2px solid var(--ink);
+
+}
+
+
+/* Ambient ledger grid, always drifting slowly */
+
+header::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -20% -20%;
+
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            rgba(28, 27, 23, 0.05) 0px,
+            rgba(28, 27, 23, 0.05) 1px,
+            transparent 1px,
+            transparent 56px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(28, 27, 23, 0.05) 0px,
+            rgba(28, 27, 23, 0.05) 1px,
+            transparent 1px,
+            transparent 56px
+        );
+
+    animation: grid-drift 46s linear infinite;
+
+    pointer-events: none;
+
+}
+
+
+/* Soft warm wash, breathing behind the wordmark */
+
+header::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 56vw;
+
+    height: 56vw;
+
+    max-width: 560px;
+
+    max-height: 560px;
+
+    right: -12%;
+
+    top: -35%;
+
+    background: radial-gradient(circle, rgba(169, 112, 26, 0.12), transparent 70%);
+
+    filter: blur(6px);
+
+    animation: wash-drift 20s ease-in-out infinite alternate;
+
+    pointer-events: none;
+
+}
+
+
+@keyframes grid-drift {
+
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(56px, 56px, 0); }
+
+}
+
+
+@keyframes wash-drift {
+
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-8%, 10%) scale(1.1); }
+
+}
+
+
+.header-inner {
+
+    position: relative;
+
+    z-index: 1;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    gap: 20px;
+
+}
+
+
+header h1 {
+
+    margin: 0;
+
+    font-family: var(--font-display);
+
+    font-optical-sizing: auto;
+
+    font-weight: 600;
+
+    font-size: 36px;
+
+    letter-spacing: -0.01em;
+
+}
+
+
+header p {
+
+    margin: 4px 0 0;
+
+    color: var(--ink-soft);
+
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+
+}
+
+
+.status-block {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+.status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 6px 12px;
+
+    border: 1px solid var(--rule-strong);
+
+    border-radius: 999px;
+
+    background: var(--paper);
+
+    color: var(--ink-soft);
+
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    letter-spacing: 0.04em;
+
+}
+
+
+.status::before {
+
+    content: "";
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--ink-faint);
+
+    flex-shrink: 0;
+
+}
+
+
+.status.connected {
+
+    background: var(--green-tint);
+
+    border-color: var(--green);
+
+    color: var(--green-deep);
+
+}
+
+
+.status.connected::before {
+
+    background: var(--green);
+
+    box-shadow: 0 0 0 0 rgba(31, 110, 67, 0.55);
+
+    animation: pulse 1.8s infinite;
+
+}
+
+
+.status.error {
+
+    background: var(--rust-tint);
+
+    border-color: var(--rust);
+
+    color: var(--rust);
+
+}
+
+
+.status.error::before {
+
+    background: var(--rust);
+
+}
+
+
+@keyframes pulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(31, 110, 67, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(31, 110, 67, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(31, 110, 67, 0);
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .status.connected::before {
+        animation: none;
+    }
+
+}
+
+
+/* =====================================================
+   MAIN
+   ===================================================== */
+
+main {
+
+    padding: 24px;
+
+}
+
+
+/* =====================================================
+   PRICE DASHBOARD
+   ===================================================== */
+
+.dashboard {
+
+    max-width: 1400px;
+
+    margin: 0 auto 20px;
+
+    background: var(--paper-raised);
+
+    border: 1px solid var(--rule);
+
+    border-radius: var(--radius-md);
+
+    padding: 20px 20px 16px;
+
+}
+
+
+.dashboard-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    gap: 20px;
+
+    margin-bottom: 16px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid var(--rule);
+
+}
+
+
+.dashboard-header h2 {
+
+    margin: 0;
+
+    font-family: var(--font-display);
+
+    font-weight: 600;
+
+    font-size: 22px;
+
+}
+
+
+.instrument-note {
+
+    margin: 6px 0 0;
+
+    font-size: 12px;
+
+    color: var(--ink-soft);
+
+    max-width: 46ch;
+
+}
+
+
+.update-information {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 2px;
+
+    white-space: nowrap;
+
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    color: var(--ink-faint);
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+
+}
+
+
+.update-information strong {
+
+    color: var(--ink);
+
+    text-transform: none;
+
+    letter-spacing: normal;
+
+    font-size: 13px;
+
+}
+
+
+.table-container {
+
+    position: relative;
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    overscroll-behavior-x: contain;
+
+}
+
+
+@media (max-width: 960px) {
+
+    .table-container::after {
+
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+
+        right: 0;
+
+        bottom: 0;
+
+        width: 28px;
+
+        background: linear-gradient(to right, transparent, var(--paper-raised));
+
+        pointer-events: none;
+
+    }
+
+}
+
+
+table {
+
+    width: 100%;
+
+    min-width: 900px;
+
+    border-collapse: collapse;
+
+}
+
+
+th,
+td {
+
+    padding: 9px 10px;
+
+    border-bottom: 1px solid var(--rule);
+
+    text-align: right;
+
+    font-family: var(--font-mono);
+
+    font-variant-numeric: tabular-nums;
+
+    font-size: 13px;
+
+}
+
+
+th:first-child,
+td:first-child {
+
+    text-align: left;
+
+    font-family: var(--font-body);
+
+    position: sticky;
+
+    left: 0;
+
+    background: var(--paper-raised);
+
+}
+
+
+th {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 2;
+
+    background: var(--paper);
+
+    font-weight: 600;
+
+    font-family: var(--font-body);
+
+    font-size: 11px;
+
+    letter-spacing: 0.05em;
+
+    text-transform: uppercase;
+
+    color: var(--ink-soft);
+
+    border-bottom: 1px solid var(--ink);
+
+    padding-top: 8px;
+
+    padding-bottom: 8px;
+
+}
+
+
+th:first-child {
+
+    z-index: 3;
+
+    background: var(--paper);
+
+}
+
+
+th small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    font-family: var(--font-mono);
+
+    font-size: 10px;
+
+    font-weight: normal;
+
+    text-transform: none;
+
+    letter-spacing: normal;
+
+    color: var(--ink-faint);
+
+}
+
+
+td:first-child {
+
+    font-weight: 700;
+
+    letter-spacing: 0.02em;
+
+}
+
+
+tbody tr:nth-child(even) td:first-child {
+
+    background: #FBF6EB;
+
+}
+
+
+tbody tr:nth-child(even) {
+
+    background: rgba(169, 112, 26, 0.05);
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    tbody tr:hover {
+        background: var(--green-tint);
+    }
+
+    tbody tr:hover td:first-child {
+        background: var(--green-tint);
+    }
+
+}
+
+
+.table-footnote {
+
+    margin-top: 12px;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    color: var(--ink-faint);
+
+}
+
+
+/* =====================================================
+   COINMARKETCAP
+   ===================================================== */
+
+.cmc-section {
+
+    max-width: 1400px;
+
+    margin: 0 auto 20px;
+
+    background: var(--paper-raised);
+
+    border: 1px solid var(--rule);
+
+    border-radius: var(--radius-md);
+
+    padding: 20px;
+
+}
+
+
+.cmc-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    gap: 20px;
+
+    margin-bottom: 14px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid var(--rule);
+
+}
+
+
+.cmc-header h2 {
+
+    margin: 0;
+
+    font-family: var(--font-display);
+
+    font-weight: 600;
+
+    font-size: 20px;
+
+}
+
+
+.cmc-header p {
+
+    margin: 4px 0 0;
+
+    font-size: 12px;
+
+    color: var(--ink-soft);
+
+}
+
+
+#cmc-last-updated {
+
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    color: var(--ink-faint);
+
+    white-space: nowrap;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+
+}
+
+
+.cmc-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
+
+    gap: 1px;
+
+    background: var(--rule);
+
+    border: 1px solid var(--rule);
+
+    border-radius: var(--radius-sm);
+
+    overflow: hidden;
+
+}
+
+
+.cmc-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    padding: 14px 14px 16px;
+
+    background: var(--paper-raised);
+
+    border-left: 2px solid var(--amber);
+
+}
+
+
+.cmc-symbol {
+
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.05em;
+
+    color: var(--ink-faint);
+
+}
+
+
+.cmc-card strong {
+
+    font-family: var(--font-mono);
+
+    font-size: 17px;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--ink);
+
+}
+
+
+.cmc-source {
+
+    margin: 14px 0 0;
+
+    font-size: 11px;
+
+    color: var(--ink-faint);
+
+}
+
+
+.cmc-source a {
+
+    color: var(--ink-soft);
+
+    text-decoration: underline;
+
+    text-underline-offset: 2px;
+
+}
+
+
+/* =====================================================
+   TRADINGVIEW WIDGETS
+   ===================================================== */
+
+.widgets-section {
+
+    max-width: 1400px;
+
+    margin: 0 auto 20px;
+
+    display: grid;
+
+    grid-template-columns: 400px minmax(0, 1fr);
+
+    gap: 20px;
+
+    align-items: start;
+
+}
+
+
+.widget-card {
+
+    min-width: 0;
+
+    background: var(--paper-raised);
+
+    border: 1px solid var(--rule);
+
+    border-radius: var(--radius-md);
+
+    padding: 18px 20px 20px;
+
+}
+
+
+.widget-card h2 {
+
+    margin: 0 0 14px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--rule);
+
+    font-family: var(--font-display);
+
+    font-weight: 600;
+
+    font-size: 18px;
+
+}
+
+
+.economic-calendar-widget,
+.crypto-heatmap-widget {
+
+    width: 100%;
+
+    max-width: 100%;
+
+}
+
+
+.crypto-heatmap-widget {
+
+    height: 520px;
+
+}
+
+
+.heatmap-card {
+
+    min-width: 0;
+
+}
+
+
+/* Safety net in case an embed enforces its own min-width */
+
+.tradingview-widget-container {
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer {
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 18px 24px 28px;
+
+    border-top: 1px solid var(--rule);
+
+}
+
+
+footer p {
+
+    margin: 16px 0 0;
+
+    color: var(--ink-faint);
+
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    letter-spacing: 0.02em;
+
+    max-width: 70ch;
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    main {
+
+        padding: 12px;
+
+    }
+
+
+    .widgets-section {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .economic-calendar-widget {
+
+        width: 100%;
+
+    }
+
+
+    .cmc-grid {
+
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    header {
+
+        padding: 18px;
+
+    }
+
+
+    .header-inner {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+    }
+
+
+    header h1 {
+
+        font-size: 28px;
+
+    }
+
+
+    .dashboard-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    .update-information {
+
+        align-items: flex-start;
+
+    }
+
+
+    .cmc-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    #cmc-last-updated {
+
+        white-space: normal;
+
+    }
+
+
+    .dashboard,
+    .cmc-section,
+    .widget-card {
+
+        padding: 16px;
+
+    }
+
+
+    th,
+    td {
+
+        padding: 8px 8px;
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .cmc-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    header h1 {
+
+        font-size: 24px;
+
+    }
+
+
+    header::after {
+
+        display: none;
+
+    }
+
+
+    main {
+
+        padding: 10px;
+
+    }
+
+
+    .dashboard,
+    .cmc-section,
+    .widget-card {
+
+        padding: 14px;
+
+    }
+
+
+    .dashboard-header h2 {
+
+        font-size: 19px;
+
+    }
+
+
+    .cmc-header h2 {
+
+        font-size: 18px;
+
+    }
+
+}
+
+
+/* Visible keyboard focus */
+
+a:focus-visible,
+button:focus-visible {
+
+    outline: 2px solid var(--green);
+
+    outline-offset: 2px;
+
+}
+
+
+/* =====================================================
+   FLAIR — motion
+   Masthead settles in on load, sections rise in on
+   scroll, table rows ripple in once, prices flash
+   green/rust the instant a figure actually changes.
+   ===================================================== */
+
+@keyframes rise-in {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+
+/* Masthead */
+
+header h1 {
+
+    animation: rise-in 0.6s ease both;
+
+}
+
+
+header p {
+
+    animation: rise-in 0.6s ease 0.08s both;
+
+}
+
+
+.status {
+
+    animation: rise-in 0.6s ease 0.16s both;
+
+}
+
+
+/* Scroll reveal — hidden only once JS confirms it can
+   un-hide them, so content is never stuck invisible */
+
+.js .reveal {
+
+    opacity: 0;
+
+    transform: translateY(18px);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+
+}
+
+
+.js .reveal.in-view {
+
+    opacity: 1;
+
+    transform: none;
+
+}
+
+
+.js .cmc-section.reveal {
+
+    transition-delay: 0.06s;
+
+}
+
+
+.js .widgets-section .widget-card.reveal:nth-child(1) {
+
+    transition-delay: 0.04s;
+
+}
+
+
+.js .widgets-section .widget-card.reveal:nth-child(2) {
+
+    transition-delay: 0.12s;
+
+}
+
+
+/* Table rows ripple in once on first paint */
+
+tbody tr {
+
+    animation: rise-in 0.45s ease both;
+
+}
+
+
+tbody tr:nth-child(1) { animation-delay: 0.30s; }
+tbody tr:nth-child(2) { animation-delay: 0.35s; }
+tbody tr:nth-child(3) { animation-delay: 0.40s; }
+tbody tr:nth-child(4) { animation-delay: 0.45s; }
+tbody tr:nth-child(5) { animation-delay: 0.50s; }
+
+
+/* Hover micro-interactions */
+
+tbody tr {
+
+    transition: background-color 0.15s ease;
+
+}
+
+
+.cmc-card {
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+
+}
+
+
+.widget-card {
+
+    transition: box-shadow 0.2s ease;
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .cmc-card:hover {
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 8px 16px rgba(28, 27, 23, 0.08);
+
+        z-index: 1;
+
+        position: relative;
+
+    }
+
+
+    .widget-card:hover {
+
+        box-shadow: 0 10px 22px rgba(28, 27, 23, 0.06);
+
+    }
+
+}
+
+
+/* Price flash — triggered by flair.js the instant a
+   cell's text content changes; direction-aware */
+
+@keyframes flash-up {
+
+    from { background-color: var(--green-tint); }
+    to { background-color: transparent; }
+
+}
+
+
+@keyframes flash-down {
+
+    from { background-color: var(--rust-tint); }
+    to { background-color: transparent; }
+
+}
+
+
+.flash-up {
+
+    animation: flash-up 1.2s ease-out;
+
+}
+
+
+.flash-down {
+
+    animation: flash-down 1.2s ease-out;
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    header h1,
+    header p,
+    .status,
+    tbody tr {
+
+        animation: none;
+
+        opacity: 1;
+
+    }
+
+
+    .js .reveal {
+
+        opacity: 1;
+
+        transform: none;
+
+        transition: none;
+
+    }
+
+
+    .flash-up,
+    .flash-down {
+
+        animation: none;
+
+    }
+
+
+    header::before,
+    header::after {
+
+        animation: none;
+
+    }
+
+}
